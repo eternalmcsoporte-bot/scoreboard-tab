@@ -1,0 +1,51 @@
+# ======================================================================
+#  SpaceBoard — tab + scoreboard + chat + rango sobre la cabeza
+#  Colores: &c, &#ff8800 o MiniMessage (<gradient:#ff0000:#00ff00>texto</gradient>)
+#  Variables del scoreboard/tab:
+#    {name} {rank} {x} {y} {z} {hearts} {food} {level} {gamemode} {world}
+#    {online} {max} {staff} (staff conectado) {ping} {tps} {kills} {deaths} {hora} {fecha}
+#  También acepta PlaceholderAPI (%simpleclans_clan_name%, %spaceeco_money_formatted%…)
+# ======================================================================
+
+# Tus propias variables: crea las que quieras y úsalas como {ip}, {servidor}, {web}, {discord}…
+# en cualquier línea del scoreboard, del tab o del chat. Cambian aquí y listo.
+timezone: "America/Santiago"   # zona horaria de {hora} y {fecha}
+
+variables:
+  servidor: "&bSpace MC"
+  ip: "&fjuega.miserver.net"
+  web: "&7tienda.miserver.net"
+  discord: "&9discord.gg/miserver"
+
+update-seconds: 1          # cada cuánto se refresca el scoreboard (1 = cada segundo; nunca cada tick)
+rank-check-seconds: 2      # cada cuánto se revisa si alguien cambió de rango
+
+scoreboard:
+  enabled: true
+  title: "<gradient:#7C5CFF:#00D4FF><bold>SPACE MC</bold></gradient>"
+  lines:
+    - " "
+    - "&7Jugador: &f{name}"
+    - "&7Rango: &f{rank}"
+    - "&7Clan: &f%simpleclans_clan_name%"
+    - " "
+    - "&7Vida: &c{hearts}❤"
+    - "&7Coords: &f{x} {y} {z}"
+    - "&7Dinero: &a%spaceeco_money_formatted%"
+    - " "
+    - "&7En línea: &f{online}&7/&f{max}"
+    - " "
+    - "{ip}"
+  no-rank-text: "Jugador"
+
+tab:
+  enabled: true
+  header: "\n<gradient:#7C5CFF:#00D4FF><bold>SPACE MC</bold></gradient>\n&7Jugadores: &f{online}&7/&f{max}\n"
+  footer: "\n{ip}\n{discord}\n"
+
+chat:
+  enabled: true
+  # <prefix> = rango (con su estilo)  <name> = nombre con el color del rango  <message> = mensaje
+  format: "<prefix><name><dark_gray> » <white><message>"
+  # Sin rango: se usa este prefijo (déjalo vacío para nada)
+  default-prefix: ""

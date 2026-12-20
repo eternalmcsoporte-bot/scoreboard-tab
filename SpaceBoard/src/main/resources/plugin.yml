@@ -1,0 +1,38 @@
+name: SpaceBoard
+version: 1.0.0
+main: space.board.SpaceBoard
+api-version: '1.18'
+authors: [SpaceMC]
+description: Tab, scoreboard, chat con colores y rango sobre la cabeza
+softdepend: [SpaceMod, PlaceholderAPI, SimpleClans, LuckPerms]
+commands:
+  rankstyle:
+    description: Cambia el prefijo y el color de un rango (acepta degradados)
+    usage: /rankstyle <rango> <prefijo|nombre|ver|quitar> [texto]
+    permission: spaceboard.admin
+  sb:
+    description: Activa o desactiva tu scoreboard
+    usage: /sb
+    aliases: [scoreboard]
+  spaceboard:
+    description: Recargar SpaceBoard
+    usage: /spaceboard reload
+    permission: spaceboard.admin
+permissions:
+  spaceboard.staff:
+    default: false
+    description: Cuenta en {staff}
+  spaceboard.admin:
+    default: op
+  spaceboard.chat.color:
+    description: Hablar con colores (&c, <red>)
+    default: false
+  spaceboard.chat.hex:
+    description: Hablar con colores hex (&#ff8800)
+    default: false
+  spaceboard.chat.format:
+    description: Negrita, cursiva, etc. (&l &o)
+    default: false
+  spaceboard.chat.gradient:
+    description: Degradados y arcoíris (<gradient:red:blue>)
+    default: false
