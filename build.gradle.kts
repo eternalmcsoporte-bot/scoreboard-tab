@@ -5,13 +5,10 @@ subprojects {
     repositories {
         mavenCentral()
         maven("https://repo.papermc.io/repository/maven-public/")
-        maven("https://repo.helpch.at/releases/")
-        maven("https://jitpack.io")
     }
 
     dependencies {
         "compileOnly"("io.papermc.paper:paper-api:${property("paperVersion")}")
-        "compileOnly"("me.clip:placeholderapi:2.11.6")
     }
 
     extensions.configure<JavaPluginExtension> {
