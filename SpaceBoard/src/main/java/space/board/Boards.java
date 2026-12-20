@@ -128,7 +128,7 @@ public final class Boards {
         List<String> lines = cfg.getStringList("scoreboard.lines");
         pb.lines = Math.min(lines.size(), MAX_LINES);
         pb.obj = pb.sb.registerNewObjective("sidebar", "dummy", Component.text(" "));
-        try { pb.obj.numberFormat(org.bukkit.scoreboard.numbers.NumberFormat.blank()); } catch (Throwable ignored) { /* versión sin esta función */ }
+        hideNumbers(pb.obj);
         for (int i = 0; i < pb.lines; i++) {
             String entry = "\u00a7" + Integer.toHexString(i) + "\u00a7r";
             Team t = pb.sb.registerNewTeam("l" + i);
@@ -149,6 +149,15 @@ public final class Boards {
         if (nowHidden) hidden.add(p.getUniqueId()); else hidden.remove(p.getUniqueId());
         if (pb != null) applyVisibility(p, pb);
         return !nowHidden;
+    }
+
+    /** Oculta los números rojos de la derecha (solo existe en versiones nuevas; por reflexión). */
+    private static void hideNumbers(Objective obj) {
+        try {
+            Class<?> nf = Class.forName("org.bukkit.scoreboard.numbers.NumberFormat");
+            Object blank = nf.getMethod("blank").invoke(null);
+            Objective.class.getMethod("numberFormat", nf).invoke(obj, blank);
+        } catch (Throwable ignored) { /* versión sin esta función */ }
     }
 
     private java.time.ZoneId zone() {
