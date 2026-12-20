@@ -3,7 +3,6 @@ package space.board;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
@@ -128,7 +127,7 @@ public final class Boards {
         if (!cfg.getBoolean("scoreboard.enabled", true)) { pb.obj = null; pb.lines = 0; return; }
         List<String> lines = cfg.getStringList("scoreboard.lines");
         pb.lines = Math.min(lines.size(), MAX_LINES);
-        pb.obj = pb.sb.registerNewObjective("sidebar", Criteria.DUMMY, Component.text(" "));
+        pb.obj = pb.sb.registerNewObjective("sidebar", "dummy", Component.text(" "));
         try { pb.obj.numberFormat(org.bukkit.scoreboard.numbers.NumberFormat.blank()); } catch (Throwable ignored) { /* versión sin esta función */ }
         for (int i = 0; i < pb.lines; i++) {
             String entry = "\u00a7" + Integer.toHexString(i) + "\u00a7r";
