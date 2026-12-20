@@ -154,7 +154,7 @@ public final class Boards {
     /** Oculta los números rojos de la derecha (solo existe en versiones nuevas; por reflexión). */
     private static void hideNumbers(Objective obj) {
         try {
-            Class<?> nf = Class.forName("org.bukkit.scoreboard.numbers.NumberFormat");
+            Class<?> nf = Class.forName("io.papermc.paper.scoreboard.numbers.NumberFormat");
             Object blank = nf.getMethod("blank").invoke(null);
             Objective.class.getMethod("numberFormat", nf).invoke(obj, blank);
         } catch (Throwable ignored) { /* versión sin esta función */ }
@@ -194,7 +194,7 @@ public final class Boards {
         var vs = plugin.getConfig().getConfigurationSection("variables");
         if (vs != null) for (String k : vs.getKeys(false)) s = s.replace("{" + k + "}", vs.getString(k, ""));
         if (plugin.papi()) s = Papi.set(p, s);
-        return s;
+        return s.replaceAll("%[A-Za-z0-9_]+%", "-");   // placeholders sin resolver (plugin no instalado) -> "-"
     }
 
     /** Actualiza solo las líneas cuyo texto cambió. */
